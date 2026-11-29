@@ -408,3 +408,11 @@
 
 .team8 .member.lead{grid-column:span 2}
 .team8 .member.lead .ph{aspect-ratio:2.1/.8}
+.droit-image{padding-top:0}
+.di-box{max-width:820px;margin:0 auto;padding:28px 32px;border-radius:22px;background:var(--cream,#fff8ef);border:1px solid rgba(0,0,0,.06)}
+.di-box h2{font-size:clamp(22px,2.4vw,30px);margin:10px 0 10px}
+.di-box p{margin:0;color:var(--ink-2,#4a3a30)}
+.di-box a{text-decoration:underline}
+@media (min-width:1081px){.team8 .member.lead{grid-row:span 2;display:flex;flex-direction:column}.team8 .member.lead .ph{aspect-ratio:auto;flex:1;min-height:0}.team8 .member.lead .ph img{width:100%;height:100%;object-fit:cover}}
+@media (min-width:1081px){.team8 .member.lead .ph{position:relative}.team8 .member.lead .ph img{position:absolute;inset:0}}
+.samar-grid p+p{margin-top:12px}

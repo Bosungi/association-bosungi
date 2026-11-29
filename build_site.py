@@ -99,9 +99,9 @@ if THEME: EXTRA_CSS += '\n' + open(root / f'couleur-{THEME}.css', encoding='utf-
 head = head.replace('</style>', EXTRA_CSS + '\n</style>')
 
 PAGES = [
-    ('index.html', 'Accueil', None, ['HERO', 'VOIX', 'MISSION', 'MAISON_TEASER', 'POLES_TEASER', 'JOURNAL_TEASER', 'PRES_TEASER', 'CONVICTION']),
+    ('index.html', 'Accueil', None, ['HERO', 'VOIX', 'MISSION', 'CONTEXTE', 'MAISON_TEASER', 'POLES_TEASER', 'JOURNAL_TEASER', 'PRES_TEASER', 'SAMARITAIN', 'CONVICTION']),
     ('association.html', "L'association", ("Qui sommes-nous", "Du ghetto <span class='accent'>à l'espoir.</span>", "Fondée en mars 2021 par Annie Kiamuangana-Boloko, Bosungi aide les orphelines et les jeunes filles vulnérables de Kinshasa à se reconstruire.", 'fs_groupe'),
-        ['PRESIDENTE', 'ANNIE_TERRAIN', 'MUKWEGE', 'HISTOIRE', 'APPROCHE', 'EQUIPE', 'SUITE']),
+        ['PRESIDENTE', 'ANNIE_TERRAIN', 'MUKWEGE', 'HISTOIRE', 'APPROCHE', 'EQUIPE', 'DROIT_IMAGE', 'SUITE']),
     ('constat.html', 'Le constat', ("Le constat", "Pourquoi c'est <span class='accent'>urgent.</span>", "À Kinshasa, les filles orphelines ou issues de familles très précaires sont les premières à quitter l'école et à être exposées aux violences.", 'kin_rue'),
         ['CONSTAT', 'PREVENTION', 'APPEL']),
     ('actions.html', 'Nos actions', ("Nos actions", "Cinq pôles pour <span class='accent'>se relever.</span>", "Éducation, aide sociale, suivi psycho-médical, ateliers et sensibilisations, soutien aux familles et à la communauté : un accompagnement complet, du premier jour à l'autonomie.", 'remise'),
