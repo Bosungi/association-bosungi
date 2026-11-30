@@ -200,6 +200,15 @@ LINKS = {'#soutenir': 'soutenir.html', '#maison': 'maison.html', '#presidente': 
          '#association': 'association.html', '#histoire': 'association.html#histoire', '#galerie': 'galerie.html',
          '#actions': 'actions.html', '#contact': 'contact.html', '#manifeste': '#manifeste'}
 
+DEF_DESC = "L'association Bosungi accueille, protège et accompagne les orphelines et les jeunes filles vulnérables à Kinshasa. Maison d'accueil ouverte depuis le 2 septembre 2026."
+import json as _json
+JSONLD = '<script type="application/ld+json">' + _json.dumps({
+    "@context": "https://schema.org", "@type": "NGO", "name": "Association Bosungi",
+    "alternateName": "Bosungi", "url": "https://bosungi.org/", "logo": "https://bosungi.org/img/emblem.webp",
+    "description": DEF_DESC, "foundingDate": "2021-03", "email": "contact.bosungi@gmail.com",
+    "founder": {"@type": "Person", "name": "Annie Kiamuangana-Boloko"},
+    "address": {"@type": "PostalAddress", "streetAddress": "5B, 1ère rue, quartier Kimbangu", "addressLocality": "Kalamu, Kinshasa", "addressCountry": "CD"},
+    "areaServed": "Kinshasa"}, ensure_ascii=False) + '</script>\n'
 out = root / ('site-' + THEME if THEME else 'site')
 if out.exists(): shutil.rmtree(out)
 (out / 'img').mkdir(parents=True)
@@ -212,6 +221,21 @@ for fname, title, ph, secs in PAGES:
     body += B['SIGNATURE']
     html = head.replace('<title>Association Bosungi — Un espoir, un avenir · Kinshasa</title>',
                         f'<title>{title} · Association Bosungi</title>' if fname != 'index.html' else '<title>Association Bosungi — Ensemble pour elles · Kinshasa</title>')
+    # --- référencement : description, canonical, aperçu réseaux sociaux ---
+    SITE = 'https://bosungi.org/'
+    url = SITE + ('' if fname == 'index.html' else fname)
+    desc = DEF_DESC if (fname == 'index.html' or not ph) else (re.sub(r'<[^>]+>', '', _h.unescape(ph[2])).strip() or DEF_DESC)
+    ogimg = 'fs_groupe' if fname == 'index.html' else (ph[3] if ph else 'fs_groupe')
+    ogsrc = ogimg if '/' in ogimg else f'__IMG_{ogimg}__'
+    ttl = re.search(r'<title>(.*?)</title>', html).group(1)
+    html = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{_h.escape(desc)}">', html, count=1)
+    seo = (f'<link rel="canonical" href="{url}">\n'
+           f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Association Bosungi">\n<meta property="og:locale" content="fr_FR">\n'
+           f'<meta property="og:title" content="{ttl}">\n<meta property="og:description" content="{_h.escape(desc)}">\n'
+           f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}{ogsrc}">\n'
+           f'<meta name="twitter:card" content="summary_large_image">\n')
+    if fname == 'index.html': seo += JSONLD
+    html = html.replace('</head>', seo + '</head>', 1)
     html += nav('actions.html' if fname.startswith('action-') else fname) + '\n<main id="top">\n' + body + '\n</main>\n' + foot + script + '</body>\n</html>\n'
     for a, b in LINKS.items():
         html = html.replace(f'href="{a}"', f'href="{b}"')
@@ -243,5 +267,11 @@ if (root / 'admin').exists():
         (out / alias).mkdir(exist_ok=True)
         (out / alias / 'index.html').write_text('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../admin/"><a href="../admin/">Espace de publication</a>')
     assert 'Espace de publication' in adm.read_text() and 'refresh' not in adm.read_text()
+# robots.txt + sitemap.xml
+import datetime as _dt
+_today = _dt.date.today().isoformat()
+(out / 'robots.txt').write_text("User-agent: *\nDisallow: /admin/\nDisallow: /ecrire/\nDisallow: /publier/\nDisallow: /espace/\n\nSitemap: https://bosungi.org/sitemap.xml\n")
+_urls = ''.join(f"  <url><loc>https://bosungi.org/{'' if f == 'index.html' else f}</loc><lastmod>{_today}</lastmod><priority>{'1.0' if f == 'index.html' else ('0.6' if f.startswith('action-') else '0.8')}</priority></url>\n" for f, *_ in PAGES)
+(out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + _urls + '</urlset>\n')
 size = sum(f.stat().st_size for f in out.rglob('*') if f.is_file())
 print(f'{len(PAGES)} pages, {len(used)} images, {size/1024/1024:.1f} Mo')
