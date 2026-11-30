@@ -416,3 +416,4 @@
 @media (min-width:1081px){.team8 .member.lead{grid-row:span 2;display:flex;flex-direction:column}.team8 .member.lead .ph{aspect-ratio:auto;flex:1;min-height:0}.team8 .member.lead .ph img{width:100%;height:100%;object-fit:cover}}
 @media (min-width:1081px){.team8 .member.lead .ph{position:relative}.team8 .member.lead .ph img{position:absolute;inset:0}}
 .samar-grid p+p{margin-top:12px}
+.mentions h2{font-size:clamp(22px,2.4vw,30px);margin:36px 0 10px}.mentions h2:first-child{margin-top:0}.mentions p+p{margin-top:12px}.mentions a{text-decoration:underline}.f-bot a{text-decoration:underline}

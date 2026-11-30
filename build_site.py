@@ -116,6 +116,8 @@ PAGES = [
         ['GALERIE', 'MEDIAS', 'TEMOIGNAGES', 'MOTS']),
     ('contact.html', 'Contact', ("Contact", "Restons en <span class='accent'>contact.</span>", "Une question, une envie d'aider, une visite de la maison d'accueil ? Écrivez-nous, nous répondons à chaque message.", 'groupe'),
         ['CONTACT_PAGE']),
+    ('mentions-legales.html', 'Mentions légales et confidentialité', ("Informations légales", "Mentions légales <span class='accent'>et confidentialité.</span>", "Qui édite ce site, où il est hébergé, et comment nous protégeons vos données.", 'groupe'),
+        ['MENTIONS']),
     ('soutenir.html', 'Nous aider', ("Nous aider", "Ne passez pas <span class='accent'>votre chemin.</span>", "Un don, un kit, une heure de votre temps, un partenariat : chaque geste compte pour changer la vie d'une fille.", 'hero4'),
         ['SAMARITAIN', 'GESTE', 'HELLOASSO', 'IMPACT', 'SOUTENIR', 'CONTACT']),
 ]
@@ -200,6 +202,15 @@ LINKS = {'#soutenir': 'soutenir.html', '#maison': 'maison.html', '#presidente': 
          '#association': 'association.html', '#histoire': 'association.html#histoire', '#galerie': 'galerie.html',
          '#actions': 'actions.html', '#contact': 'contact.html', '#manifeste': '#manifeste'}
 
+COOKIES = """<div id="ck" role="dialog" aria-label="Cookies" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#2b1d14;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:18px 20px;font-size:15px;line-height:1.45">
+<p style="margin:0 0 12px">Nous aimerions compter les visites du site avec Google Analytics, de façon anonyme, pour mieux faire connaître l'association. <a href="mentions-legales.html" style="text-decoration:underline">En savoir plus</a></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" data-ck="1" style="flex:1;min-width:120px;padding:11px 16px;border-radius:999px;border:0;background:#e8a33d;color:#2b1d14;font-weight:700;cursor:pointer">Accepter</button><button type="button" data-ck="0" style="flex:1;min-width:120px;padding:11px 16px;border-radius:999px;border:1px solid #c9b9a8;background:#fff;color:#2b1d14;font-weight:600;cursor:pointer">Refuser</button></div></div>
+<script>(function(){var K='bosungi-cookies',b=document.getElementById('ck');function get(){try{return localStorage.getItem(K)}catch(e){return null}}function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+function load(){if(window.__ga)return;window.__ga=1;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-PN87M7K9';document.head.appendChild(s)}
+var c=get();if(c==='1')load();else if(c===null)b.hidden=false;
+b.addEventListener('click',function(e){var v=e.target.getAttribute('data-ck');if(v===null)return;set(v);b.hidden=true;if(v==='1')load()});
+document.addEventListener('click',function(e){if(e.target.closest('[data-cookies-reglages]')){e.preventDefault();b.hidden=false}})})();</script>
+"""
 DEF_DESC = "L'association Bosungi accueille, protège et accompagne les orphelines et les jeunes filles vulnérables à Kinshasa. Maison d'accueil ouverte depuis le 2 septembre 2026."
 import json as _json
 JSONLD = '<script type="application/ld+json">' + _json.dumps({
@@ -237,6 +248,7 @@ for fname, title, ph, secs in PAGES:
     if fname == 'index.html': seo += JSONLD
     html = html.replace('</head>', seo + '</head>', 1)
     html += nav('actions.html' if fname.startswith('action-') else fname) + '\n<main id="top">\n' + body + '\n</main>\n' + foot + script + '</body>\n</html>\n'
+    html = html.replace('</body>', COOKIES + '</body>', 1)
     for a, b in LINKS.items():
         html = html.replace(f'href="{a}"', f'href="{b}"')
     # page courante : les liens vers soi redeviennent des ancres
