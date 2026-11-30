@@ -253,7 +253,7 @@ for fname, title, ph, secs in PAGES:
         html = html.replace(f'href="{a}"', f'href="{b}"')
     # page courante : les liens vers soi redeviennent des ancres
     html = html.replace(f'href="{fname}#', 'href="#')
-    first = 'sourire' if fname == 'index.html' else ph[3]
+    first = 'groupe' if fname == 'index.html' else ph[3]
     if '/' not in first: html = html.replace('</head>', f'<link rel="preload" as="image" href="img/{first}.webp" fetchpriority="high">\n</head>', 1)
     used |= set(re.findall(r'__IMG_([a-z0-9_]+)__', html))
     html = re.sub(r'__IMG_([a-z0-9_]+)__', lambda m: f'img/{m.group(1)}.' + ('webp' if (root / 'opt' / f'{m.group(1)}.webp').exists() else 'jpg'), html)
