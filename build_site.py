@@ -99,7 +99,7 @@ if THEME: EXTRA_CSS += '\n' + open(root / f'couleur-{THEME}.css', encoding='utf-
 head = head.replace('</style>', EXTRA_CSS + '\n</style>')
 
 PAGES = [
-    ('index.html', 'Accueil', None, ['HERO', 'VOIX', 'MISSION', 'CONTEXTE', 'MAISON_TEASER', 'POLES_TEASER', 'JOURNAL_TEASER', 'PRES_TEASER', 'SAMARITAIN', 'CONVICTION']),
+    ('index.html', 'Accueil', None, ['HERO', 'VOIX', 'MISSION', 'CONTEXTE', 'MAISON_TEASER', 'POLES_TEASER', 'JOURNAL_TEASER', 'TEMOIGNAGES', 'PRES_TEASER', 'IMPACT', 'SAMARITAIN', 'CONVICTION', 'CONTACT']),
     ('association.html', "L'association", ("Qui sommes-nous", "Du ghetto <span class='accent'>à l'espoir.</span>", "Fondée en mars 2021 par Annie Kiamuangana-Boloko, Bosungi aide les orphelines et les jeunes filles vulnérables de Kinshasa à se reconstruire.", 'fs_groupe'),
         ['PRESIDENTE', 'ANNIE_TERRAIN', 'MUKWEGE', 'HISTOIRE', 'APPROCHE', 'EQUIPE', 'DROIT_IMAGE', 'SUITE']),
     ('constat.html', 'Le constat', ("Le constat", "Pourquoi c'est <span class='accent'>urgent.</span>", "À Kinshasa, les filles orphelines ou issues de familles très précaires sont les premières à quitter l'école et à être exposées aux violences.", 'kin_rue'),
@@ -117,7 +117,7 @@ PAGES = [
     ('contact.html', 'Contact', ("Contact", "Restons en <span class='accent'>contact.</span>", "Une question, une envie d'aider, une visite de la maison d'accueil ? Écrivez-nous, nous répondons à chaque message.", 'groupe'),
         ['CONTACT_PAGE']),
     ('soutenir.html', 'Nous aider', ("Nous aider", "Ne passez pas <span class='accent'>votre chemin.</span>", "Un don, un kit, une heure de votre temps, un partenariat : chaque geste compte pour changer la vie d'une fille.", 'hero4'),
-        ['SAMARITAIN', 'GESTE', 'HELLOASSO', 'IMPACT', 'SOUTENIR']),
+        ['SAMARITAIN', 'GESTE', 'HELLOASSO', 'IMPACT', 'SOUTENIR', 'CONTACT']),
 ]
 
 
